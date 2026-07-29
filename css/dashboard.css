@@ -1,0 +1,563 @@
+/* ============================================================
+   dashboard.css — Dashboard & Analytics Styles
+   Smart Food Rescue Network
+   ============================================================ */
+
+/* ── Stat Cards ────────────────────────────────────────────── */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--border-hover);
+}
+
+.stat-card.teal::before    { background: var(--gradient-primary); }
+.stat-card.amber::before   { background: linear-gradient(90deg, var(--amber), var(--amber-light)); }
+.stat-card.emerald::before { background: linear-gradient(90deg, var(--emerald), var(--emerald-light)); }
+.stat-card.violet::before  { background: linear-gradient(90deg, var(--violet), var(--violet-light)); }
+.stat-card.rose::before    { background: linear-gradient(90deg, var(--rose), var(--rose-light)); }
+.stat-card.sky::before     { background: linear-gradient(90deg, var(--sky), var(--sky-light)); }
+
+.stat-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.stat-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.stat-card.teal .stat-card-icon    { background: rgba(20,184,166,0.15); color: var(--teal-light); }
+.stat-card.amber .stat-card-icon   { background: rgba(245,158,11,0.15); color: var(--amber-light); }
+.stat-card.emerald .stat-card-icon { background: rgba(16,185,129,0.15); color: var(--emerald-light); }
+.stat-card.violet .stat-card-icon  { background: rgba(139,92,246,0.15); color: var(--violet-light); }
+.stat-card.rose .stat-card-icon    { background: rgba(244,63,94,0.15); color: var(--rose-light); }
+.stat-card.sky .stat-card-icon     { background: rgba(14,165,233,0.15); color: var(--sky-light); }
+
+.stat-card-trend {
+  font-size: 0.725rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.stat-card-trend.up {
+  background: rgba(16,185,129,0.15);
+  color: var(--emerald-light);
+}
+
+.stat-card-trend.down {
+  background: rgba(244,63,94,0.15);
+  color: var(--rose-light);
+}
+
+.stat-card-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  line-height: 1;
+}
+
+.stat-card-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-card-sparkline {
+  margin-top: var(--space-md);
+  height: 40px;
+}
+
+/* ── Impact Dashboard ──────────────────────────────────────── */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-lg);
+}
+
+.impact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--border-accent);
+}
+
+.impact-card-emoji {
+  font-size: 2.2rem;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.impact-card-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+  line-height: 1;
+}
+
+.impact-card:nth-child(1) .impact-card-value { color: var(--teal-light); }
+.impact-card:nth-child(2) .impact-card-value { color: var(--amber-light); }
+.impact-card:nth-child(3) .impact-card-value { color: var(--emerald-light); }
+.impact-card:nth-child(4) .impact-card-value { color: var(--violet-light); }
+.impact-card:nth-child(5) .impact-card-value { color: var(--sky-light); }
+
+.impact-card-label {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.impact-card-unit {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+/* ── Progress Ring ─────────────────────────────────────────── */
+.progress-ring-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 4;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s ease-in-out;
+}
+
+.progress-ring-label {
+  position: absolute;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* ── Chart Cards ───────────────────────────────────────────── */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  backdrop-filter: blur(12px);
+}
+
+.chart-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.chart-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.chart-card-subtitle {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+.chart-container-sm {
+  height: 200px;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Donation Card ─────────────────────────────────────────── */
+.donation-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+  display: flex;
+  gap: var(--space-lg);
+  align-items: flex-start;
+}
+
+.donation-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.donation-card-emoji {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.donation-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.donation-card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.donation-card-donor {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.donation-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 0.775rem;
+  color: var(--text-muted);
+}
+
+.donation-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.donation-card-meta i {
+  font-size: 0.8rem;
+  color: var(--teal);
+}
+
+.donation-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-end;
+}
+
+/* ── Pickup Task Card ──────────────────────────────────────── */
+.pickup-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+}
+
+.pickup-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.pickup-route {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  background: var(--bg-glass);
+  border-radius: var(--radius-md);
+}
+
+.pickup-point {
+  flex: 1;
+  text-align: center;
+}
+
+.pickup-point-label {
+  font-size: 0.675rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.pickup-point-name {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pickup-arrow {
+  color: var(--teal);
+  font-size: 1.2rem;
+}
+
+/* ── AI Suggestion Card ────────────────────────────────────── */
+.ai-card {
+  background: linear-gradient(135deg, rgba(20,184,166,0.06), rgba(139,92,246,0.06));
+  border: 1px solid rgba(20,184,166,0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-card::after {
+  content: '✨';
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+.ai-card-title {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--teal-light);
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.ai-card-title i {
+  font-size: 0.9rem;
+}
+
+.ai-card-body {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: linear-gradient(135deg, rgba(20,184,166,0.2), rgba(139,92,246,0.2));
+  border: 1px solid rgba(20,184,166,0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.675rem;
+  font-weight: 600;
+  color: var(--teal-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Verification Panel ────────────────────────────────────── */
+.verify-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.verify-card:last-child { border-bottom: none; }
+
+.verify-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--bg-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.verify-info {
+  flex: 1;
+}
+
+.verify-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.verify-detail {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.verify-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: var(--space-xs);
+  padding: 3px;
+  background: var(--bg-glass);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-lg);
+  width: fit-content;
+}
+
+.tab {
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+}
+
+.tab:hover { color: var(--text-primary); }
+
+.tab.active {
+  background: var(--bg-secondary);
+  color: var(--teal-light);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Search Bar ────────────────────────────────────────────── */
+.search-bar {
+  position: relative;
+  max-width: 320px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 9px 16px 9px 40px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  outline: none;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+
+.search-bar input:focus {
+  border-color: var(--teal);
+  background: var(--bg-input);
+}
+
+.search-bar i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ── Filter Pills ──────────────────────────────────────────── */
+.filter-pills {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.775rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid var(--border);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+}
+
+.filter-pill:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.filter-pill.active {
+  border-color: var(--teal);
+  background: rgba(20,184,166,0.1);
+  color: var(--teal-light);
+}
+
+/* ── Responsive Dashboard ──────────────────────────────────── */
+@media (max-width: 1200px) {
+  .impact-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .donation-card { flex-direction: column; }
+  .donation-card-actions { flex-direction: row; align-items: center; }
+}
+
+@media (max-width: 600px) {
+  .impact-grid { grid-template-columns: 1fr; }
+  .stat-card-value { font-size: 1.5rem; }
+  .impact-card-value { font-size: 1.8rem; }
+  .tabs { width: 100%; overflow-x: auto; }
+}

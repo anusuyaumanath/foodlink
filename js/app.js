@@ -1,0 +1,139 @@
+/* ============================================================
+   app.js — Main Application Entry Point
+   Smart Food Rescue Network
+   ============================================================ */
+
+const App = {
+  init() {
+    DB.init();
+    Notifications.initClickOutside();
+    this.render();
+  },
+
+  render() {
+    const appDiv = document.getElementById('app');
+    const currentUser = DB.getCurrentUser();
+
+    if (!currentUser) {
+      appDiv.innerHTML = Auth.render();
+    } else {
+      appDiv.innerHTML = this.renderDashboardLayout(currentUser);
+      this.initDashboard();
+      this.renderRoleDashboard(currentUser);
+    }
+  },
+
+  renderDashboardLayout(user) {
+    return `
+      <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <div class="sidebar-logo" style="color: white;"><i class="fas fa-link"></i></div>
+            <div class="sidebar-brand">
+              <h2>FoodLink</h2>
+              <span>App</span>
+            </div>
+          </div>
+          
+          <nav class="sidebar-nav">
+            <div class="nav-section">
+              <div class="nav-section-title">Main</div>
+              <div class="nav-item active" onclick="App.renderRoleDashboard(DB.getCurrentUser())">
+                <i class="fas fa-home"></i> Dashboard
+              </div>
+            </div>
+            ${this.renderSidebarLinks(user.role)}
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="sidebar-avatar">${user.avatar || '👤'}</div>
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-name">${user.name}</div>
+              <div class="sidebar-user-role">${user.role}</div>
+            </div>
+            <button class="sidebar-logout" onclick="Auth.logout()" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+          <header class="top-bar">
+            <h1>Overview</h1>
+            <div class="top-bar-actions">
+              ${Notifications.renderBell()}
+            </div>
+          </header>
+          
+          <div id="dashboard-content" class="page-content animate-fade-in-up">
+            <!-- Role-specific content will be injected here -->
+          </div>
+        </main>
+      </div>
+    `;
+  },
+
+  renderSidebarLinks(role) {
+    let links = '';
+    
+    if (role === 'donor') {
+      links = `
+        <div class="nav-item" onclick="Donor.renderDonationForm()"><i class="fas fa-plus-circle"></i> Donate Food</div>
+        <div class="nav-item" onclick="Donor.renderHistory()"><i class="fas fa-history"></i> My Donations</div>
+      `;
+    } else if (role === 'ngo') {
+      links = `
+        <div class="nav-item" onclick="NGO.renderAvailableFood()"><i class="fas fa-search"></i> Find Food</div>
+        <div class="nav-item" onclick="NGO.renderHistory()"><i class="fas fa-list-check"></i> Accepted Requests</div>
+      `;
+    } else if (role === 'volunteer') {
+      links = `
+        <div class="nav-item" onclick="Volunteer.renderTasks()"><i class="fas fa-tasks"></i> Active Pickups</div>
+        <div class="nav-item" onclick="Volunteer.renderHistory()"><i class="fas fa-route"></i> Delivery History</div>
+      `;
+    } else if (role === 'admin') {
+      links = `
+        <div class="nav-item" onclick="Admin.renderUsers()"><i class="fas fa-users"></i> User Management</div>
+        <div class="nav-item" onclick="Admin.renderAnalytics()"><i class="fas fa-chart-line"></i> Analytics</div>
+        <div class="nav-item" onclick="Admin.renderReports()"><i class="fas fa-file-alt"></i> Reports</div>
+      `;
+    }
+
+    return links;
+  },
+
+  initDashboard() {
+    // Optionally setup charting, maps, or global listeners for the dashboard layout
+    if (typeof Charts !== 'undefined' && Charts.init) {
+      Charts.init();
+    }
+  },
+
+  renderRoleDashboard(user) {
+    const contentDiv = document.getElementById('dashboard-content');
+    if (!contentDiv) return;
+
+    if (user.role === 'donor' && typeof Donor !== 'undefined') {
+      contentDiv.innerHTML = Donor.renderDashboard();
+      if (Donor.initDashboard) Donor.initDashboard();
+    } else if (user.role === 'ngo' && typeof NGO !== 'undefined') {
+      contentDiv.innerHTML = NGO.renderDashboard();
+      if (NGO.initDashboard) NGO.initDashboard();
+    } else if (user.role === 'volunteer' && typeof Volunteer !== 'undefined') {
+      contentDiv.innerHTML = Volunteer.renderDashboard();
+      if (Volunteer.initDashboard) Volunteer.initDashboard();
+    } else if (user.role === 'admin' && typeof Admin !== 'undefined') {
+      contentDiv.innerHTML = Admin.renderDashboard();
+      if (Admin.initDashboard) Admin.initDashboard();
+    } else {
+      contentDiv.innerHTML = `<div class="card"><p>Welcome to the dashboard, ${user.name}. Your role (${user.role}) specific view is under construction.</p></div>`;
+    }
+  }
+};
+
+// Initialize app when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
+});
