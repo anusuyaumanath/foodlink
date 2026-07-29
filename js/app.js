@@ -80,8 +80,8 @@ const App = {
     
     if (role === 'donor') {
       links = `
-        <div class="nav-item" onclick="Donor.renderDonationForm()"><i class="fas fa-plus-circle"></i> Donate Food</div>
-        <div class="nav-item" onclick="Donor.renderHistory()"><i class="fas fa-history"></i> My Donations</div>
+        <div class="nav-item" onclick="Donor.showDonateModal()"><i class="fas fa-plus-circle"></i> Donate Food</div>
+        <div class="nav-item" onclick="Donor.switchTab('donations')"><i class="fas fa-history"></i> My Donations</div>
       `;
     } else if (role === 'ngo') {
       links = `
