@@ -3,7 +3,7 @@
    Smart Food Rescue Network
    ============================================================ */
 
-const Admin = {
+window.Admin = {
   currentTab: 'overview',
 
   render() {
