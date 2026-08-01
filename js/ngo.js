@@ -36,9 +36,9 @@ const NGO = {
 
   switchTab(tab) {
     this.currentTab = tab;
-    const container = document.getElementById('ngo-tab-content');
-    if (container) {
-      container.innerHTML = this.renderTab();
+    const content = document.getElementById('dashboard-content');
+    if (content) {
+      content.innerHTML = this.render();
       this.afterRender();
     }
   },
