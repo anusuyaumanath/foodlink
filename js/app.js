@@ -122,11 +122,11 @@ const App = {
       contentDiv.innerHTML = NGO.render();
          NGO.afterRender();
     } else if (user.role === 'volunteer' && typeof Volunteer !== 'undefined') {
-      contentDiv.innerHTML = Volunteer.render();
-         Volunteer.afterRender();
+      contentDiv.innerHTML = Volunteer.renderDashboard();
+         if(Volunteer.initDashboard) Volunteer.initDashboard();
     } else if (user.role === 'admin' && typeof Admin !== 'undefined') {
-      contentDiv.innerHTML = Admin.render();
-         Admin.afterRender();
+      contentDiv.innerHTML = Admin.renderDashboard();
+        if(Admin.initDashboard) Admin.initDashboard();
     } else {
       contentDiv.innerHTML = `<div class="card"><p>Welcome to the dashboard, ${user.name}. Your role (${user.role}) specific view is under construction.</p></div>`;
     }
