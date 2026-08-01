@@ -89,12 +89,14 @@ const App = {
 
 <div class="nav-item" onclick="NGO.switchTab('accepted')"><i class="fas fa-list-check"></i> Accepted Requests</div>
       `;
-    } else if (role === 'volunteer') {
-      links = `
-        <div class="nav-item" onclick="Volunteer.renderTasks()"><i class="fas fa-tasks"></i> Active Pickups</div>
-        <div class="nav-item" onclick="Volunteer.renderHistory()"><i class="fas fa-route"></i> Delivery History</div>
-      `;
-    } else if (role === 'admin') {
+    } } else if (role === 'volunteer') {
+  links = `
+    <div class="nav-item" onclick="Volunteer.switchTab('tasks')"><i class="fas fa-tasks"></i> Active Pickups</div>
+
+    <div class="nav-item" onclick="Volunteer.switchTab('history')"><i class="fas fa-route"></i> Delivery History</div>
+  `;
+}
+} else if (role === 'admin') {
       links = `
         <div class="nav-item" onclick="Admin.renderUsers()"><i class="fas fa-users"></i> User Management</div>
         <div class="nav-item" onclick="Admin.renderAnalytics()"><i class="fas fa-chart-line"></i> Analytics</div>
