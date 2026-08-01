@@ -130,6 +130,7 @@ const App = {
     } else {
       contentDiv.innerHTML = `<div class="card"><p>Welcome to the dashboard, ${user.name}. Your role (${user.role}) specific view is under construction.</p></div>`;
     }
+  }
   };
 
 // Initialize app when DOM is ready
