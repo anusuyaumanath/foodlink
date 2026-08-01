@@ -76,36 +76,33 @@ const App = {
   },
 
   renderSidebarLinks(role) {
-    let links = '';
-    
-    if (role === 'donor') {
-      links = `
-        <div class="nav-item" onclick="Donor.showDonateModal()"><i class="fas fa-plus-circle"></i> Donate Food</div>
-        <div class="nav-item" onclick="Donor.switchTab('donations')"><i class="fas fa-history"></i> My Donations</div>
-      `;
-    } else if (role === 'ngo') {
-      links = `
-        <div class="nav-item" onclick="NGO.switchTab('available')"><i class="fas fa-search"></i> Find Food</div>
+  let links = '';
 
-<div class="nav-item" onclick="NGO.switchTab('accepted')"><i class="fas fa-list-check"></i> Accepted Requests</div>
-      `;
-    } } else if (role === 'volunteer') {
-  links = `
-    <div class="nav-item" onclick="Volunteer.switchTab('tasks')"><i class="fas fa-tasks"></i> Active Pickups</div>
+  if (role === 'donor') {
+    links = `
+      <div class="nav-item" onclick="Donor.showDonateModal()"><i class="fas fa-plus-circle"></i> Donate Food</div>
+      <div class="nav-item" onclick="Donor.switchTab('donations')"><i class="fas fa-history"></i> My Donations</div>
+    `;
+  } else if (role === 'ngo') {
+    links = `
+      <div class="nav-item" onclick="NGO.switchTab('available')"><i class="fas fa-search"></i> Find Food</div>
+      <div class="nav-item" onclick="NGO.switchTab('accepted')"><i class="fas fa-list-check"></i> Accepted Requests</div>
+    `;
+  } else if (role === 'volunteer') {
+    links = `
+      <div class="nav-item" onclick="Volunteer.switchTab('tasks')"><i class="fas fa-tasks"></i> Active Pickups</div>
+      <div class="nav-item" onclick="Volunteer.switchTab('history')"><i class="fas fa-route"></i> Delivery History</div>
+    `;
+  } else if (role === 'admin') {
+    links = `
+      <div class="nav-item" onclick="Admin.switchTab('users')"><i class="fas fa-users"></i> User Management</div>
+      <div class="nav-item" onclick="Admin.switchTab('analytics')"><i class="fas fa-chart-line"></i> Analytics</div>
+      <div class="nav-item" onclick="Admin.switchTab('reports')"><i class="fas fa-file-alt"></i> Reports</div>
+    `;
+  }
 
-    <div class="nav-item" onclick="Volunteer.switchTab('history')"><i class="fas fa-route"></i> Delivery History</div>
-  `;
+  return links;
 }
-} else if (role === 'admin') {
-      links = `
-        <div class="nav-item" onclick="Admin.renderUsers()"><i class="fas fa-users"></i> User Management</div>
-        <div class="nav-item" onclick="Admin.renderAnalytics()"><i class="fas fa-chart-line"></i> Analytics</div>
-        <div class="nav-item" onclick="Admin.renderReports()"><i class="fas fa-file-alt"></i> Reports</div>
-      `;
-    }
-
-    return links;
-  },
 
   initDashboard() {
     // Optionally setup charting, maps, or global listeners for the dashboard layout
@@ -125,16 +122,15 @@ const App = {
       contentDiv.innerHTML = NGO.render();
          NGO.afterRender();
     } else if (user.role === 'volunteer' && typeof Volunteer !== 'undefined') {
-      contentDiv.innerHTML = Volunteer.renderDashboard();
-         if(Volunteer.initDashboard) Volunteer.initDashboard();
+      contentDiv.innerHTML = Volunteer.render();
+         Volunteer.afterRender();
     } else if (user.role === 'admin' && typeof Admin !== 'undefined') {
       contentDiv.innerHTML = Admin.renderDashboard();
         if(Admin.initDashboard) Admin.initDashboard();
     } else {
       contentDiv.innerHTML = `<div class="card"><p>Welcome to the dashboard, ${user.name}. Your role (${user.role}) specific view is under construction.</p></div>`;
     }
-  }
-};
+  };
 
 // Initialize app when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
