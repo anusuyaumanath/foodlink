@@ -85,8 +85,9 @@ const App = {
       `;
     } else if (role === 'ngo') {
       links = `
-        <div class="nav-item" onclick="NGO.renderAvailableFood()"><i class="fas fa-search"></i> Find Food</div>
-        <div class="nav-item" onclick="NGO.renderHistory()"><i class="fas fa-list-check"></i> Accepted Requests</div>
+        <div class="nav-item" onclick="NGO.switchTab('available')"><i class="fas fa-search"></i> Find Food</div>
+
+<div class="nav-item" onclick="NGO.switchTab('accepted')"><i class="fas fa-list-check"></i> Accepted Requests</div>
       `;
     } else if (role === 'volunteer') {
       links = `
