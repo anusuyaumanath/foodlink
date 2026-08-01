@@ -116,8 +116,8 @@ const App = {
     if (!contentDiv) return;
 
     if (user.role === 'donor' && typeof Donor !== 'undefined') {
-      contentDiv.innerHTML = Donor.renderDashboard();
-      if (Donor.initDashboard) Donor.initDashboard();
+      contentDiv.innerHTML = Donor.render();
+         Donor.afterRender();
     } else if (user.role === 'ngo' && typeof NGO !== 'undefined') {
       contentDiv.innerHTML = NGO.renderDashboard();
       if (NGO.initDashboard) NGO.initDashboard();
