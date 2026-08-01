@@ -39,7 +39,7 @@ const Donor = {
     const container = document.getElementById('donor-tab-content');
     if (container) {
       container.innerHTML = this.renderTab();
-      this.afterRender();
+      //this.afterRender();
     }
   },
 
