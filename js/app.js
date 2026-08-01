@@ -1,3 +1,4 @@
+console.log(APP.JS LOADED);
 /* ============================================================
    app.js — Main Application Entry Point
    Smart Food Rescue Network
