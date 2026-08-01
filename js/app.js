@@ -125,8 +125,8 @@ const App = {
       contentDiv.innerHTML = Volunteer.render();
          Volunteer.afterRender();
     } else if (user.role === 'admin' && typeof Admin !== 'undefined') {
-      contentDiv.innerHTML = Admin.renderDashboard();
-        if(Admin.initDashboard) Admin.initDashboard();
+      contentDiv.innerHTML = Admin.render();
+         Admin.afterRender();
     } else {
       contentDiv.innerHTML = `<div class="card"><p>Welcome to the dashboard, ${user.name}. Your role (${user.role}) specific view is under construction.</p></div>`;
     }
