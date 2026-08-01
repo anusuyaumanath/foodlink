@@ -376,7 +376,7 @@ const Volunteer = {
         vol.availability ? 'Gone Offline' : 'Now Available',
         vol.availability ? 'You won\'t receive new tasks' : 'You\'ll receive pickup tasks'
       );
-      App.renderCurrentView();
+      App.renderRoleDashboard(DB.getCurrentUser());
     }
   },
 
