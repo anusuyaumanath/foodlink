@@ -103,7 +103,7 @@ const App = {
   }
 
   return links;
-}
+},
 
   initDashboard() {
     // Optionally setup charting, maps, or global listeners for the dashboard layout
