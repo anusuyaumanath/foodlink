@@ -7,8 +7,8 @@ console.log("APP.JS LOADED");
 const App = {
   init() {
     DB.init();
-    if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark-mode");
+    if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light-mode");
 } 
     Notifications.initClickOutside();
     this.render();
@@ -118,13 +118,13 @@ const App = {
     }
   },
   toggleTheme() {
-  document.body.classList.toggle("dark-mode");
+    document.body.classList.toggle("light-mode");
 
-  const mode = document.body.classList.contains("dark-mode")
-    ? "dark"
-    : "light";
-
-  localStorage.setItem("theme", mode);
+    if (document.body.classList.contains("light-mode")) {
+        localStorage.setItem("theme", "light");
+    } else {
+        localStorage.setItem("theme", "dark");
+    }
 },
   renderRoleDashboard(user) {
     const contentDiv = document.getElementById('dashboard-content');
