@@ -1333,42 +1333,63 @@ tbody tr:last-child td {
 .animate{
     animation:fadeUp .6s ease;
 }
-.dark-mode {
-  background: #0f172a;
-  color: white;
+/* ===========================
+   LIGHT MODE
+=========================== */
+
+.light-mode {
+    background: #f8fafc;
+    color: #111827;
 }
 
-.dark-mode .sidebar {
-  background: #111827;
+.light-mode .sidebar {
+    background: #ffffff;
+    color: #111827;
+    border-right: 1px solid #e5e7eb;
 }
 
-.dark-mode .main-content {
-  background: #0f172a;
+.light-mode .main-content {
+    background: #f3f4f6;
 }
 
-.dark-mode .card,
-.dark-mode .stat-card,
-.dark-mode .chart-card {
-  background: #1e293b;
-  color: white;
+.light-mode .top-bar {
+    background: #ffffff;
+    color: #111827;
+    border-bottom: 1px solid #e5e7eb;
 }
 
-.dark-mode .top-bar {
-  background: #111827;
+.light-mode .card,
+.light-mode .stat-card,
+.light-mode .chart-card,
+.light-mode .pickup-card {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #e5e7eb;
 }
 
-.dark-mode .nav-item:hover {
-  background: rgba(255,255,255,0.08);
+.light-mode .nav-item {
+    color: #374151;
 }
 
-.dark-mode table {
-  color: white;
+.light-mode .nav-item:hover,
+.light-mode .nav-item.active {
+    background: #e0f2fe;
+    color: #0284c7;
 }
 
-.dark-mode input,
-.dark-mode textarea,
-.dark-mode select {
-  background: #1e293b;
-  color: white;
-  border: 1px solid #334155;
+.light-mode input,
+.light-mode textarea,
+.light-mode select {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #d1d5db;
+}
+
+.light-mode table {
+    color: #111827;
+    background: white;
+}
+
+.light-mode .btn {
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
