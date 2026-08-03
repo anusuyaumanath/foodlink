@@ -1333,3 +1333,42 @@ tbody tr:last-child td {
 .animate{
     animation:fadeUp .6s ease;
 }
+.dark-mode {
+  background: #0f172a;
+  color: white;
+}
+
+.dark-mode .sidebar {
+  background: #111827;
+}
+
+.dark-mode .main-content {
+  background: #0f172a;
+}
+
+.dark-mode .card,
+.dark-mode .stat-card,
+.dark-mode .chart-card {
+  background: #1e293b;
+  color: white;
+}
+
+.dark-mode .top-bar {
+  background: #111827;
+}
+
+.dark-mode .nav-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dark-mode table {
+  color: white;
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+}
