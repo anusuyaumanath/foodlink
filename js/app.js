@@ -7,6 +7,9 @@ console.log("APP.JS LOADED");
 const App = {
   init() {
     DB.init();
+    if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+} 
     Notifications.initClickOutside();
     this.render();
   },
@@ -64,6 +67,9 @@ const App = {
           <header class="top-bar">
             <h1>Overview</h1>
             <div class="top-bar-actions">
+              <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()">
+                <i class="fas fa-moon"></i>
+              </button>
               ${Notifications.renderBell()}
             </div>
           </header>
@@ -111,7 +117,15 @@ const App = {
       Charts.init();
     }
   },
+  toggleTheme() {
+  document.body.classList.toggle("dark-mode");
 
+  const mode = document.body.classList.contains("dark-mode")
+    ? "dark"
+    : "light";
+
+  localStorage.setItem("theme", mode);
+},
   renderRoleDashboard(user) {
     const contentDiv = document.getElementById('dashboard-content');
     if (!contentDiv) return;
