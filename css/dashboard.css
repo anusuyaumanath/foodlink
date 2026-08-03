@@ -561,3 +561,17 @@
   .impact-card-value { font-size: 1.8rem; }
   .tabs { width: 100%; overflow-x: auto; }
 }
+.animate {
+  animation: fadeInUp 0.45s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
