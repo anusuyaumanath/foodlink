@@ -68,7 +68,7 @@ const App = {
             </div>
           </header>
           
-          <div id="dashboard-content" class="page-content animate-fade-in-up">
+          <div id="dashboard-content" class="page-content animate animate-fade-in-up">
             <!-- Role-specific content will be injected here -->
           </div>
         </main>
@@ -117,15 +117,27 @@ const App = {
     if (!contentDiv) return;
 
     if (user.role === 'donor' && typeof Donor !== 'undefined') {
+      contentDiv.classList.remove("animate");
+      void contentDiv.offsetWidth;
+      contentDiv.classList.add("animate");
       contentDiv.innerHTML = Donor.render();
          Donor.afterRender();
     } else if (user.role === 'ngo' && typeof NGO !== 'undefined') {
+      contentDiv.classList.remove("animate");
+      void contentDiv.offsetWidth;
+      contentDiv.classList.add("animate");
       contentDiv.innerHTML = NGO.render();
          NGO.afterRender();
     } else if (user.role === 'volunteer' && typeof Volunteer !== 'undefined') {
+      contentDiv.classList.remove("animate");
+      void contentDiv.offsetWidth;
+      contentDiv.classList.add("animate");
       contentDiv.innerHTML = Volunteer.render();
          Volunteer.afterRender();
     } else if (user.role === 'admin' && typeof Admin !== 'undefined') {
+      contentDiv.classList.remove("animate");
+      void contentDiv.offsetWidth;
+      contentDiv.classList.add("animate");
       contentDiv.innerHTML = Admin.render();
          Admin.afterRender();
     } else {
