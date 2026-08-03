@@ -7,11 +7,17 @@ console.log("APP.JS LOADED");
 const App = {
   init() {
     DB.init();
-    if (localStorage.getItem("theme") === "light") {
-  document.body.classList.add("light-mode");
-} 
+   if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light-mode");
+}
     Notifications.initClickOutside();
     this.render();
+     const icon = document.getElementById("themeIcon");
+if (icon) {
+    icon.className = document.body.classList.contains("light-mode")
+        ? "fas fa-moon"
+        : "fas fa-sun";
+}
   },
 
   render() {
@@ -64,16 +70,17 @@ const App = {
 
         <!-- Main Content Area -->
         <main class="main-content">
-          <header class="top-bar">
-            <h1>Overview</h1>
-            <div class="top-bar-actions">
-              <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()">
-                <i class="fas fa-moon"></i>
-              </button>
-              ${Notifications.renderBell()}
-            </div>
-          </header>
-          
+         <header class="top-bar">
+           <h1>Overview</h1>
+         
+           <div class="top-bar-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()">
+                  <i id="themeIcon" class="fas fa-sun"></i>
+               </button>
+             ${Notifications.renderBell()}
+           </div>
+         </header>
+                   
           <div id="dashboard-content" class="page-content animate animate-fade-in-up">
             <!-- Role-specific content will be injected here -->
           </div>
@@ -120,10 +127,14 @@ const App = {
   toggleTheme() {
     document.body.classList.toggle("light-mode");
 
+    const icon = document.getElementById("themeIcon");
+
     if (document.body.classList.contains("light-mode")) {
         localStorage.setItem("theme", "light");
+        if (icon) icon.className = "fas fa-moon";
     } else {
         localStorage.setItem("theme", "dark");
+        if (icon) icon.className = "fas fa-sun";
     }
 },
   renderRoleDashboard(user) {
