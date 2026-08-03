@@ -1266,3 +1266,70 @@ tbody tr:last-child td {
   .auth-card { padding: var(--space-lg); }
   .toast { min-width: 280px; max-width: 90vw; }
 }
+/* Smooth transition for everything */
+*{
+    transition: all 0.3s ease;
+}
+
+/* Cards */
+.card,
+.stat-card,
+.impact-card,
+.chart-card,
+.pickup-card{
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover,
+.stat-card:hover,
+.impact-card:hover,
+.chart-card:hover,
+.pickup-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+}
+
+/* Buttons */
+.btn{
+    transition: all .3s ease;
+}
+
+.btn:hover{
+    transform: scale(1.05);
+}
+
+.btn:active{
+    transform: scale(.95);
+}
+
+/* Sidebar items */
+.nav-item{
+    transition: all .25s ease;
+}
+
+.nav-item:hover{
+    transform: translateX(8px);
+}
+
+/* Tabs */
+.tab{
+    transition: all .25s ease;
+}
+
+.tab:hover{
+    transform: translateY(-2px);
+}
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.animate{
+    animation:fadeUp .6s ease;
+}
