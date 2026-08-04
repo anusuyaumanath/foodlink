@@ -320,9 +320,27 @@ const NGO = {
 
     // Find available volunteer
     const food = DB.getById('foods', 'food_id', foodId);
-    const volunteers = DB.getAll('volunteers').filter(v => v.availability);
-    let assignedVol = volunteers.length > 0 ? volunteers[Math.floor(Math.random() * volunteers.length)] : null;
+     const volunteers = DB.getAll("volunteers").filter(v => v.availability);
 
+let assignedVol = null;
+
+if (volunteers.length && food) {
+    assignedVol = volunteers
+        .map(v => {
+            const u = DB.getById("users", "id", v.user_id);
+
+            return {
+                volunteer: v,
+                distance: haversineDistance(
+                    food.location.lat,
+                    food.location.lng,
+                    u.location.lat,
+                    u.location.lng
+                )
+            };
+        })
+        .sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance))[0].volunteer;
+}
     // Create pickup
     const pickup = {
       pickup_id: DB.uid('p'),
