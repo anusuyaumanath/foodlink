@@ -1393,3 +1393,41 @@ tbody tr:last-child td {
 .light-mode .btn {
     box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
+.card,
+.stat-card,
+.chart-card {
+    transition: all 0.3s ease;
+}
+
+.card:hover,
+.stat-card:hover,
+.chart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+@media (max-width: 768px) {
+
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+}
