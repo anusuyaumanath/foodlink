@@ -128,20 +128,22 @@ if (icon) {
    startLiveStats() {
     setInterval(() => {
 
-        let impact = DB.get("impact") || IMPACT_DATA;
+        let impact = DB.get("impact");
 
-        impact.totalMealsSaved += Math.floor(Math.random() * 3);
-        impact.foodWastePrevented += Math.floor(Math.random() * 2);
-        impact.co2Reduced += Math.floor(Math.random() * 2);
-        impact.familiesHelped += Math.floor(Math.random() * 2);
+        impact.totalMealsSaved += Math.floor(Math.random() * 3) + 1;
+        impact.foodWastePrevented += Math.floor(Math.random() * 2) + 1;
+        impact.co2Reduced += Math.floor(Math.random() * 2) + 1;
+        impact.familiesHelped += 1;
 
         DB.set("impact", impact);
 
-        if (DB.getCurrentUser()?.role === "admin") {
+        const user = DB.getCurrentUser();
+
+        if (user && user.role === "admin") {
             Admin.afterRender();
         }
 
-    }, 10000); // every 10 seconds
+    }, 10000);
 },
   toggleTheme() {
     document.body.classList.toggle("light-mode");
