@@ -12,6 +12,7 @@ const App = {
 }
     Notifications.initClickOutside();
     this.render();
+    this.startLiveStats();
      const icon = document.getElementById("themeIcon");
 if (icon) {
     icon.className = document.body.classList.contains("light-mode")
@@ -124,6 +125,24 @@ if (icon) {
       Charts.init();
     }
   },
+   startLiveStats() {
+    setInterval(() => {
+
+        let impact = DB.get("impact") || IMPACT_DATA;
+
+        impact.totalMealsSaved += Math.floor(Math.random() * 3);
+        impact.foodWastePrevented += Math.floor(Math.random() * 2);
+        impact.co2Reduced += Math.floor(Math.random() * 2);
+        impact.familiesHelped += Math.floor(Math.random() * 2);
+
+        DB.set("impact", impact);
+
+        if (DB.getCurrentUser()?.role === "admin") {
+            Admin.afterRender();
+        }
+
+    }, 10000); // every 10 seconds
+},
   toggleTheme() {
     document.body.classList.toggle("light-mode");
 
